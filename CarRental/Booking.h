@@ -9,8 +9,8 @@ Author: Tran Hong Nghiep
 Contributor: Le Kim Bang, Nguyen Quang Minh
 ---
 Class "Booking" - Status: Complete
-This class is inherited from Class "objectTemplate"
-This class specifies these members below to define booking details
+This class is inherited from the Class "objectTemplate"
+This class specifies the members below to define booking details
 */
 class Booking {
 /*
@@ -33,29 +33,29 @@ public:
   /*
   Main constructor of Booking
   Default definition:
-  When customers have not picked exact date
-  1. Value of pickUpDate and returnDate equals to current time of computer system.
-  2. Value of pickUpLocation and returnLocaion is empty
-  3. bill equals to 0
+  When customers have not picked an exact date
+  1. The value of pickUpDate and returnDate equals to current time of the computer system.
+  2. The value of pickUpLocation and returnLocaion is empty
+  3. Bill equals 0
   */
   
   time_t inputDate();                    
   /*
-  Function to input and return date
+  Function to input and return a date
   Default Definition:
-  The proccess must be redo when
-  1. Selected date is out of calendar
+  The process must be redone when
+  1. Selected date is out of the calendar
   2. Selected date is before the current date
   Note: 
-  To understand how to setup date, check out file Booking.cpp
+  To understand how to set up the date, check out the file Booking.cpp
   */
   
   void set_rentDays();
   /*
-  Function to set value of rentDays
+  Function to set the value of rentDays
   Default Definition:
-  1. Value of pickUpDate will be setup using inputDate()
-  2. Value of returnDate will be setup using inputDate()
+  1. Value of pickUpDate will be set up using inputDate()
+  2. Value of returnDate will be set up using inputDate()
   3. If returnDate is before pickUpDate, users must pick returnDate again
   4. rentDays = returnDate - pickUpDate
      If rentDays ~= 0 => rentDays = 1;
@@ -66,14 +66,14 @@ public:
   
   double calculate_Bill(double tempVehiclePrice);
   /*
-  Function to calculate bill based on Vehicle Price and rentDays
+  Function to calculate the bill based on the vehicle price and rentDays
   bill = Vehicle Price * rentDays
   */
   
   void INFO();
   /*
   Function to display booking details 
-  This function only display value of members in class Booking
+  This function only displays the value of members in the class Booking
   */
   
   void print_BookingINFO(string tempCustomer, string tempVehicle, string tempDriver);
