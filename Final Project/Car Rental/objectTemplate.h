@@ -10,13 +10,13 @@ Author: Tran Hong Nghiep
 Contributor: Le Kim Bang, Nguyen Quang Minh
 ---
 Class "Object" - Status: Complete
-This class specifies these members below to define objects details
+This class specifies the members below to define the object's details
 */
 
 // Default Value of Any Invalid or Missing Object Data
 class objectTemplate{
   protected:
-    string ID;       // (Unique, replacable)
+    string ID;       // (Unique, replaceable)
     string name;     // (Full name or Provider of Object)
     void INFO();     // (Details of Object, Customizable)
 };
