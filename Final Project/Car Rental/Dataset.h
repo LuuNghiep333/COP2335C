@@ -19,7 +19,7 @@ Insurance insuranceLists[] = {
     Insurance("AF135", "AmericanFamily", false, true),
     Insurance("AO365", "AutoOwners", false, false),
     Insurance("AO640", "AutoOwners", true, false),
-    Insurance("NW987", "NationWide", false, false),
+    Insurance("NW987", "Nationwide", false, false),
     Insurance("GE012", "Geico", true, true),
 };
 
@@ -33,7 +33,7 @@ Vehicle vehiclesGarage[] = {
             insuranceLists[2].get_Description()),
     Vehicle("PCC2000", "Pickup", "Chevrolet", "Colorado", "White",
             insuranceLists[4].get_Description()),
-    Vehicle("HBZ2000", "Hatchback", "Toyota", "Corrola", "White", ""),
+    Vehicle("HBZ2000", "Hatchback", "Toyota", "Corolla", "White", ""),
     Vehicle("CBZ2000", "Convertible", "BMW", "Z4", "Grey",
             insuranceLists[1].get_Description()),
     Vehicle("MFT2000", "Minibus", "Ford", "Tourneo", "White",
