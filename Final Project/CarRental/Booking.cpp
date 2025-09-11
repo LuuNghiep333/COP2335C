@@ -13,7 +13,7 @@ Contributor: Le Kim Bang, Nguyen Quang Minh
 Class "Booking" -  Status: Working
 This file contains the definitions of the functions to implement the operations of the class Booking.
 */
-// Setup Current time in second based on computer system 
+// Setup Current time in seconds based on the computer system 
 time_t currentTime = time(0);
 
 Booking :: Booking() {
@@ -30,18 +30,18 @@ Booking :: Booking() {
 }
 
 /*
-2 Exclusive functions to test valid date
+2 Exclusive functions to test a valid date
 Reference:
 https://www.geeksforgeeks.org/program-check-date-valid-not/
 */
 
-// Sub function to check leap year
+// Sub function to check a leap year
 bool isLeapYear(int y){
   /*
-  Default Defintion of Leap Year:
-    If 2 ending digits of leap year is not 00
+  Default Definition of Leap Year:
+    If 2 ending digits of a leap year are not 00
     => Divisible by 4
-    If 2 ending digits of leap year is 00
+    If 2 ending digits of a leap year are 00
     => Divisible by 400 but not 100
     Other cases will return false
   */
@@ -51,17 +51,17 @@ bool isLeapYear(int y){
   else return false;
 }
 
-// Sub function to check valid date
+// Sub function to check a valid date
 bool isValidDate(int m, int d, int y){
-  // Month must be at range 1 to 12
+  // Month must be in the range 1 to 12
   if (m < 1 || m > 12)
     return false;
   
-  // Day must be at range 1 to 31
+  // Day must be in the range 1 to 31
   if (d < 1 || d > 31)
     return false;
   
-  // If month is 2, check if selected year is leap year
+  // If the month is 2, check if the selected year is a leap year
   if (m == 2) 
   {
     // Leap Year must be 29 days
@@ -97,7 +97,7 @@ time_t Booking :: inputDate() {
       cin >> hour;
       
       if (hour < 0 || hour > 23)
-        cout << "Hour must be at range from 0 to 23!\n" << endl;
+        cout << "Hour must be in the range from 0 to 23!\n" << endl;
     } while(hour < 0 || hour > 23);
     
     tm tm{};
@@ -119,7 +119,7 @@ time_t Booking :: inputDate() {
 }
 
 void Booking :: set_rentDays() {
-  cout << "Pick your date to pick up vehicle" << endl;
+  cout << "Pick your date to pick up the vehicle" << endl;
   pickUpDate = inputDate();
   
   cout << "\nPick your date to return vehicle" << endl;
@@ -130,7 +130,7 @@ void Booking :: set_rentDays() {
   } while(returnDate <= pickUpDate);
   
   /*
-  Calculate difference in seconds between 2 dates
+  Calculate the difference in seconds between 2 dates
   Reference: 
   https://www.programiz.com/cpp-programming/library-function/ctime/difftime
   */
@@ -198,14 +198,14 @@ void Booking :: INFO() {
 
 void Booking :: print_BookingINFO(string tempCustomer, string tempVehicle, string tempDriver) {
   /*
-  Reference of function strftime:
+  Reference of the function strftime:
   https://www.programiz.com/cpp-programming/library-function/ctime/strftime
   */
   tm *currentTime_local = localtime(&currentTime);
   
   /*
   Pattern of currentTimeINFO
-  %b => Short word of month
+  %b => Short word of the month
   %d => Day in month with 2 digits
   %Y => Year with 4 digits
   Example: Sep272023
@@ -216,7 +216,7 @@ void Booking :: print_BookingINFO(string tempCustomer, string tempVehicle, strin
   strftime(currentTimeINFO, 10, "%b%d%Y", currentTime_local);
   
   /*
-  Reference of fstream library:
+  Reference of the fstream library:
   https://www.w3schools.com/cpp/cpp_files.asp
   */
   string fileName = "BK_" + string(currentTimeINFO) + ".txt";
