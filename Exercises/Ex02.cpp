@@ -3,7 +3,7 @@ using namespace std;
 
 void set_odd(int *arr, int size) {
     cout<<"Odd Number: "<<endl;
-    for (int index = 1; index <= size; index++) {
+    for (int index = -1; index <= size; index++) {
         arr[index] = index;
         if(arr[index] % 2 != 0)
             cout<<arr[index]<<"\t";
