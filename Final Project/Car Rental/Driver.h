@@ -8,8 +8,8 @@ Author: Nguyen Quang Minh
 Contributor: Le Kim Bang, Tran Hong Nghiep
 ---
 Class "Driver" - Status: Complete
-This class is inherited from Class "profileTemplate"
-This class specifies these members below to define driver details
+This class is inherited from the Class "profileTemplate"
+This class specifies the members below to define driver details
 */
 class Driver : public profileTemplate {
 /*
@@ -25,12 +25,12 @@ Delivered functions from profileTemplate
   public:
     Driver(string dNum, string dFName, string dLName);
     /*
-    Main constructor to setup values for these menbers below
+    Main constructor to set up values for these members below
       phoneNumber = dNum
       firstName = dFName
       lastName = dLName
     Default Definition
-    1. If dNum is not follow the template => dNum = ""
+    1. If dNum does not follow the template => dNum = ""
     2. Value of fullName is assigned based on these cases below
        If dFName && dLName == "" => fullName = ""
        If dFName && dLName != "" => fullName = dFName + dLName
