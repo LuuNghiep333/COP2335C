@@ -8,8 +8,8 @@ Author: Tran Hong Nghiep
 Contributor: Le Kim Bang, Nguyen Quang Minh
 ---
 Class "Vehicle" - Status: Complete
-This class is inherited from Class "objectTemplate"
-This class specifies these members below to define vehicle details
+This class is inherited from the Class "objectTemplate"
+This class specifies the members below to define vehicle details
 */
 class Vehicle : public objectTemplate {
 /*
@@ -23,12 +23,12 @@ private:
   string model,          // (Ex: Sedan, SUV, ...)
       color,
       brand, series,     // (name = brand + series)
-      insuranceINFO;     // (Recieve Value of description in Insurance)
+      insuranceINFO;     // (Receive Value of description in Insurance)
   bool isHidden;
   int vehicleIndex,      // (Number index of Vehicle in the lists)
       slots;             // (Not include delivery slots)
   /*
-  Menber to check these conditions below
+  Member to check these conditions below
   Value of isHidden = true when
   ID = ""
   model = ""
@@ -40,7 +40,7 @@ private:
 public:
   Vehicle(string vID, string vModel, string vBrand, string vSeries, string vColor, string vInsurance);
   /*
-  Constructor of Vehicle to setup these menbers below
+  Constructor of Vehicle to set up these members below
     ID = vID
     model = vModel
     brand = vBrand
@@ -51,27 +51,27 @@ public:
   1. index is unassigned
   2. vID must follow the template, else vID = "" (Template: ABC1234)
   3. model = vModel if vModel is not empty
-  4. modelPrice depends on price on specific model, else = 0
+  4. modelPrice depends on the price of a specific model, else = 0
   5. Either vBrand or vSeries is empty, fullName = ""
   6. Default color is black
   7. insuranceINFO = vInsurance when vInsurance is not empty
   */
   
   void set_VehicleIndex(int vIndex);
-  // Function to setup current index based on size of specific objlist
+  // Function to set up the current index based on the size of the specific objlist
   
   void INFO();
   // Function to display vehicle details (Not include ID, ishidden)
   
   bool search_Model(string tempModel);
   /*
-  Function test if users input match any available vehicle model based these conditions
+  Function to test if the user's input matches any available vehicle model based on these conditions
   1. isHidden == false
   2. tempModel == model
   */
   
   string get_VehicleINFO();
-  // Function return color, model, name and ID of Vehicle
+  // Function returns color, model, name, and ID of Vehicle
   
   double get_ModelPrice();
   // Function return modelPrice of Vehicle
