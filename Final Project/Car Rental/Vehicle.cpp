@@ -34,12 +34,12 @@ Vehicle ::Vehicle(string vID, string vModel, string vBrand, string vSeries,
   
   // Default Model Price and Slots of Vehicle
   /*
-  Lists of Cheapest Vehicle Price per day in the United States
+  List of the Cheapest Vehicle Prices per day in the United States
   Source: https://www.kayak.com/United-States-Car-Rentals.253.crc.html
   If model = Exact Name of Model in kayak.com
-  => modelPrice = Price per day of Model in kayak.com
+  => modelPrice = Price per day of the  Model on kayak.com
   Example:
-  If model = "MiniVan"   => Price per day of MiniVan in kayak.com
+  If model = "MiniVan"   => Price per day of MiniVan on kayak.com
   Additional Notes:
   If model = "SUV"       => modelPrice = Price of Standard SUV Car
   If model = "Sedan"     => modelPrice = Price of Compact Medium Car
