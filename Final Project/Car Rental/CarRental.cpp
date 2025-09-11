@@ -3,7 +3,7 @@
 #include <string>
 #include <time.h>
 /*
-This file include files Insurance.h, Vehicle.h, Driver.h
+This file includes files Insurance.h, Vehicle.h, Driver.h
 Dataset includes insuranceLists, vehiclesGarage, driverLists
 */
 #include "Booking.h"
@@ -26,7 +26,7 @@ int main() {
   // Step 1: Search Vehicle
   // Scan vehicles in vehiclesGarage when testSTR is added inside function search_Model(string tempModel) 
   // If countFound <= 0 => Redo entire do-while loop 
-  // If countFound > 0  => Display any vehicles whose model match testSTR
+  // If countFound > 0  => Display any vehicles whose model matches testSTR
   do 
   {
     cout << "Which vehicle do you prefer?\nModel: ";
@@ -87,7 +87,7 @@ int main() {
   // Step 4: Ask Customer Contact Info
   string myINFO;
   Customer newCustomer;
-  // Proccess to fill customer info (Input Syntax Only)
+  // Process to fill customer info (Input Syntax Only)
   // If proccess fails     => Redo entire proccess
   // If proccess successes => Display customer info
   // Expect users to provide exact name and phone number to continue step 6
@@ -105,7 +105,7 @@ int main() {
   myPayout = newBooking.calculate_Bill(myPayout);
   
   // Step 6: Ask Pickup Location + Return Location
-  // Expect users to provide exact location from Google Map to finish booking proccess
+  // Expect users to provide the exact location from Google Maps to finish the booking process
   newBooking.set_Location();
   
   // Step 7: Collect Data and Print Results
