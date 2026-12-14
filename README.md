@@ -70,12 +70,14 @@ On the other hand, the class objectTemplate will first add the object ID before 
 
 ### 3. Class Insurance
 | Variables / Functions                                                            | Purposes                                               |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | string description                                                               | Return details of the insurance.                       |
 | Insurance (string iID, string cpName, bool includeCollision, bool includeInjury) | Main constructor to set insurance data using corresponding parameters. |
 | string get_Description()                                                         | Return the description of the insurance.               |
 
 ### 4. Class Booking
-| Variables / Functions | Purposes                                                                     |
+| Variables / Functions                                                               | Purposes                                            |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------- |
 | time_t pickUpDate                                                                   | Store the date that the customer will pick up the vehicle. |
 | time_t returnDate                                                                   | Store the date that the customer returns the vehicle. |
 | string pickUpLocation                                                               | Store the location where the customer wants to pick up the vehicle. |
