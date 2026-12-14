@@ -50,7 +50,34 @@ On the other hand, the class objectTemplate will first add the object ID before 
 | void INFO()           | Display details of the object. By default, it displays no content.           |
 
 ### 2. Class Vehicle
-...(Not Finish)
+| Variables / Functions                                                                               | Purposes                            |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| double modelPrice                                                                                   | Store the vehicle price based on the specific model. |
+| string model                                                                                        | Store the name of the vehicle model.|
+| string brand                                                                                        | Store the name of the vehicle brand.|
+| string series                                                                                       | Store the name of the vehicle series. |
+| string insuranceINFO                                                                                | Store details of the vehicle insurance. |
+| bool isHidden                                                                                       | Check the validity of the vehicle.  |
+| int vehicleIndex                                                                                    | Assign the index of the vehicle.    |
+| string color                                                                                        | Store the color of the vehicle.     |
+| int slots                                                                                           | Store vehicle slots that do not include delivery slots. |
+| Vehicle(string vID, string vModel, string vBrand, string vSeries, string vColor, string vInsurance) | Main constructor to set vehicle data using corresponding parameters. |
+| void set_VehicleIndex(int vIndex)                                                                   | Set vehicle index corresponding to the index of a specific object in the array list.|
+| void INFO()                                                                                         | Display details of the vehicle, excluding ID and isHidden. Derived from class objectTemplate. |
+| bool search_Model(string tempModel)                                                                 | Check if one of the available models of the vehicle matches user input. |
+| string get_vehicleINFO()                                                                            | Return color, model, name, and ID.  |
+| double  get_vehiclePrice()                                                                          | Return modelPrice                   |
+
+### 3. Class Insurance
+| Variables / Functions                                                            | Purposes                                               |
+| string description                                                               | Return details of the insurance.                       |
+| Insurance (string iID, string cpName, bool includeCollision, bool includeInjury) | Main constructor to set insurance data using corresponding parameters. |
+| string get_Description()                                                         | Return the description of the insurance.               |
+
+### 4. Class Booking
+| Variables / Functions | Purposes                                                                     |
+
+
 
 # Conclusion
 ## A. What is the topic?
