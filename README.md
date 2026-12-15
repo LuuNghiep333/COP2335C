@@ -1,3 +1,7 @@
+| Owner            | Contributors                       | Professor              | Intermediate C++ Final Project |
+| ---------------- | ---------------------------------- | ---------------------- | ------------------------------ |
+| Tran Hong Nghiep | Le Kim Bang <br> Nguyen Quang Minh | Dr. Vu Ngoc Thanh Sang | Car Rental System              |
+
 # Introduction
 The car rental system is a complex business system of vehicle rental companies designed to enhance the management of vehicle data storage and provide reservation services for customers. The main objective of this system is to provide a responsive interface that lets customers view and select a desirable vehicle based on company-provided specifications. By advantage, this system supplies administrators with essential tools to maintain and modify vehicle availability, track revenues based on customer demands, and collect customer interests.
 
@@ -198,13 +202,35 @@ int main() {
 | Current time using time(0) - Tue Oct 3 <br> 09:13:41 2023                     | UTC+0 <br> 09:13:41 2023                                  |
 | Current time using chrono::system_clock::now() - Tue Oct 3 <br> 09:13:41 2023 | UTC+7 - Our Time Zone <br> 16:13:412023                   |
 
-The second exception of our project is the lack of agreement in system definition between members during the program drafting process. Since our team had a shorter time to complete a large-scale system with high requirements, such as a car rental system, our team began online meetings to shorten the testing process and report writing. Therefore, conflicts between each other will be unavoidable. This problem results from the communication barrier between our members due to the poor internet connection and, second, our different logical views about the functionality of the car rental system.
+The second exception of our project is the lack of agreement on system definition between members during the program drafting process. Since our team had a shorter time to complete a large-scale system with high requirements, such as a car rental system, our team members held online meetings to shorten the testing process and report writing. Therefore, conflicts between each other will be unavoidable. This problem results from the communication barrier between our members due to the poor internet connection and, second, our different logical views about the functionality of the car rental system.
 
-The last exception in our project is the misplacement of comments for functions in our program. When testers hover over a function to view its explanations in the main.cpp, it displays inaccurate comments. Here is an example to explain our issue: our team comments on add_CustomerINFO() in Customer.h, whereas these comments are incorrect in main.cpp.
-| Pop-up Comment about add_CustomerINFO()                                                                                            | Content of add_CustomerINFO() |
-| ---------------------------------------------------------------------------------------------------------------------------------- | --- | 
-| <img width="363" height="356" alt="image" src="https://github.com/user-attachments/assets/5412b499-6a32-4a85-9a46-435b6e5a5c79" /> | <img width="365" height="357" alt="image" src="https://github.com/user-attachments/assets/ac1b7d22-c4e8-464e-b37d-80b408976321" /> |
+## D. What is the room for improvement?
+### a. Feature Improvement
+#### 1. Handle data duplication in datasets
+In this project, the datasets of vehicles, insurance, and drivers are stored in a header file. Inside this file, our team uses member functions of each class to create object arrays for each dataset. The only advantage of this preparation is that this file is reusable when it is included in the top content of main.cpp.
 
+Due to this impractical solution, this file requires more bytes before it can load when the program executes, and cannot handle data duplication. To solve this issue, these datasets should be separated and stored as TXT files to reduce disk storage consumption. Therefore, our team must have external functions to extract inputs from these files. These functions will determine the differences between objects based on their attributes and will not extract any duplicated objects.
 
+#### 2. Update search vehicle using vehicle index
+This feature can handle the exception if the user inputs a vehicle index not displayed in the interface.
 
-...(Not Finish)
+#### 3. Redefine feature for asking for customer information
+This feature will use emails and phone numbers to define customers when their full names are optional. The username will be the line of characters before the tail of the email (Example: @gmail.com). With this strategy, drivers can connect easily with customers. Below is the completed customer information after redefining this feature.
+| Username   | Email                | Phone Number |
+| ---------- | -------------------- | ------------ |
+| nghiep1003 | nghiep1003@gmail.com | 0909135642   |
+
+#### 4. Redefined feature for inputting pick-up and return locations
+Users are required to provide the information below one by one, and this feature will reform these data into the address: <br> Building name with the number - Street name with the number - City or State.
+
+#### 5. Feature updates for inputting the date and time
+This feature will first display the time zone to ensure the system time matches the current time. Then, users will enter a one-line string input with the date format MM/DD/YYYY (Example: 10/04/2023) instead of separating numbers with spaces (Example: 10 4 2023). This system will later correct the date format and return the date when the input matches the syntax. Otherwise, users are required to retype it again. In addition, this feature will only allow users to rent for a maximum of 30 days to ensure users return vehicles.
+
+#### 6. New features for searching vehicles
+One feature will first display the number of vehicles for each model. Then, users can choose search methods based on model, price, and brand. This system will also add sorting for each type of method. If users are dissatisfied with the result, they can either return to select another search method or cancel the booking. In addition to the feature of searching vehicles by model, users can search models with either uppercase or lowercase inputs only.
+
+#### 7. Add Class Services
+This class will be in charge of ticking any additional offer that customers want to include during booking (e.g., gas filling, discounts when having a membership, etc.) to diversify customer choices and enhance customer experience.
+
+### b. Teamwork Improvement
+Our team will hold more online meetings, as this would give more opportunities to communicate between members. In addition, we should be open-minded so that we can come to easier agreements on the objectives of the project. We can also improve work efficiency by implementing support applications so that all members can track progress and fix problems straight away. For example, we can use Google Spreadsheets to store datasets and Google Calendar to track tasks between members.
