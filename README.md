@@ -103,16 +103,34 @@ The main achievement of this project was the simple replication of the real-worl
 In detail, this system requires 7 steps to complete the reservation process. Besides, this system must prepare available datasets for the vehicles, insurance, and drivers before setting the flow of the entire process. Our team has made an external file named dataset.h to set up datasets for each target.
 
 In the vehicle dataset (aka vehiclesGarage in the code), static records such as the license plate, brand, model with specific series, and color of vehicles must be filled. The model price will be determined based on the price per day of the particular model, while vehicle slots will only count the number of passenger seats provided by that model. The name will be a combination of the brand name and series name. The license plate will require turn-by-turn 3 uppercase and 4 digits, presenting as the vehicle ID. The default vehicle color will be black if this data is not provided. Details on each vehicle's insurance will be delivered later when the insurance dataset is created. Any vehicle record that includes blank data must be hidden from this process. The only exception is that the index of each vehicle will be assigned when the program executes. Below is a vehicle sample with completed data.
-...(table)
+| Name         | Model | Color | Price per Day | License Plate | 
+| ------------ | ----- | ----- | ------------- | ------------- |
+| Ford Mustang | Sedan | Navy  | $12           | GTX4080       |
 
 In the insurance dataset (aka insuranceLists in the dataset.h), static records such as provider name and description of insurance must be filled. The insurance ID can be customized to ensure the separation between insurance details. In this scenario, it will be the combination of the first letters of the provider name with serial numbers. The description of insurance will be present for the particular vehicle insurance. By default, the description will display only the ID and provider name until that insurance includes either collision or injury coverage. Below is an insurance sample with completed data.
-...(table)
+| ID    | Provider Name | Description                                                           |
+| ----- | ------------- | --------------------------------------------------------------------- |
+| AO640 | AutoOwners    | AO640, provided by AutoOwners. Include Collision and Injury Coverage. | 
 
 In the driver dataset (aka driverLists in the dataset.h), personal records of a driver, such as first name, last name, and phone number, must be provided. They will never be Page 7 displayedduringthereservationuntilcustomersrequestadriver.Belowisadriversample withcompleteddata.
-...(table)
+| Full Name   | Last Name | First Name | Phone Number |
+| ----------- | --------- | ---------- | ------------ |
+| Tran Nghiep | Tran      | Nghiep     | 0909135642   |
 
-In the main flow of this system, customers will select a desired rental vehicle and later provide personal information, pick-up location, and return location during a reservation(aka Booking in main.cpp). In addition, customers can book the service at any moment as this system doesn’t require customers to open an account. Below are the step-by-step instructions for the reservation process.
-...(table)
+In the main flow of this system, customers will select a desired rental vehicle and later provide personal information, pick-up location, and return location during a reservation(aka Booking in main.cpp). In addition, customers can book the service at any time, as this system doesn’t require customers to open an account. Below are the step-by-step instructions for the reservation process.
+
+* Step 1: Customers will first look up specific models of vehicles in the vehicle dataset. If customer input doesn't match any available model, customers will be prompted to retype the model name. If customer input matches any available model, the system will display lists of vehicles with the exact model the customer wants to find.
+* Step 2: Customers will perform vehicle selection based on the number of vehicle details provided. After this selection, this system will extract vehicle details to moveontostep3.
+* Step 3: Customers will be asked for a personal driver. If customers agree, this system will assign a random driver from the driver dataset. This step can be skipped, depending on customer interests.
+* Step 4: Customers are required to provide their first and last names from identity cards with personal phone numbers to keep in contact.
+* Step 5: Customers will provide the time to pick up and return the vehicle. By default, the available time to add a pickup time starts from the current time of the computer system. Therefore, the customer must be aware of timezone latency between system time and the actual time in their timezone. In addition, return timecanonlybeaddedafter thetimepickingup location. After providing these locations, this system will calculate rental days and the bill, then move on to step 6.
+* Step 6: Customers will provide the name of the city and address to fill in location details to pick up and return the vehicle, using Google Maps to navigate to the exact location.
+* Step 7: This system will collect all extracted data and print the booking details in the TXT file. The name of the TXT file will be written based on the time users began their booking. Then, every detail will be written inside this file except driver information. This information can only be displayed if the customer has selected a driver. The complete sample will provide the information below.
+
+| File Name: BK_Oct022023.txt                                                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Customer: Tran Nghiep, 0909135246 <br> Rent Days: 6 <br> Payout: $72 <br> Pick Up at: <br> 21 Le Quy Don, Ward 6, District 3, Ho Chi Minh <br> on Mon Oct 2 11:00:00 2023 <br> Return to:  <br> Truong Son, Ward 2, Tan Binh, Ho Chi Minh <br> on Sun Oct 8 11:00:00 2023 |
+| Driver: Helen Durham, 0123456789 <br> Vehicle: White Sedan - Chevrolet Impala <br> License Plate: EOW3635                                 |
 
 ## D. What are the limitations?
 ### 1. Input Handling Issues
@@ -120,8 +138,8 @@ The most restrictive aspect of object-oriented programming languages in general 
 
 In contrast to marked-up programming languages, users must type inputs when only the system asks for an answer, regardless of any unexpected results. Due to this unavoidable restriction, this system technically ends execution without printing booking details or causing several logical errors if user inputs are invalid. The example on the next page shows the main difference between the interface environment of HTML and C++ programs when users select a vehicle and prompt for date input in the car rental system. This example does not prove the disadvantages of C++ but shows the key importance of input syntax in C++. Image sources are from [Hrithik Vishwakarma's Project](https://github.com/hrithikvishwakarma001/Avis-clone-Rentovento).
 
-| HTML with JavaScript | C++ |
-| -------------------- | --- |
+| HTML with JavaScript                                                                                                                | C++ |
+| ----------------------------------------------------------------------------------------------------------------------------------- | --- |
 | <img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/01cc7295-d09d-4d40-b237-1f8ebf80713e" /> | <img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/cde46670-ac63-4dab-b5af-b2cc1bb82859" /> | 
 | <img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/6d863bbb-b198-44e8-8284-4f207b07d412" /> | <img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/9b1b8153-33c5-4b6e-b9fc-df8aba97bd3b" /> |
 
@@ -131,8 +149,10 @@ Similar input errors in C++ occur when programmers ask users to add their names,
 
 ### 2. Data Duplications
 C++ allows programmers to specify objects using a class to create object attributes. However, the concept of uniqueness between objects is blurry. In database programming like MySQL, each object has 1 primary key to point out differences between them. Applying this concept to C++, the object index is the primary key of each object used to find them in the object list. Besides, this application will fail if programmers decide to use another attribute as the primary key, for instance, using the license plate as the primary key of the vehicle. Data duplication can be classified as a logical error when the primary key between 2 objects is the same, regardless of other differences between them. In the example below, 2 vehicles share the exact license plate despite their differences.
-
-...(Missing Table)
+|         | Name          | Model  | Seats | Color | License Plate |
+| ------- | ------------- | ------ | ----- | ----- | ------------- |
+| Index 1 | Ford Ranger   | Sedan  | 5     | White | XYZ0365       |
+| Index 2 | Toyota Tundra | Pickup | 3     | Red   | XYZ0365       |
 
 In logic, 2 vehicles are prohibited from using the same license plate. However, this definition is human-defined, not syntax-defined. By this, these objects can share an exact attribute when they have separate indexes in object lists, making them valid. Therefore, programmers must manually recheck every object record to ensure they are unique.
 
@@ -140,12 +160,51 @@ In logic, 2 vehicles are prohibited from using the same license plate. However, 
 First, the only notable features in our system are the ability to search vehicles based on their model and choose vehicles based on their index. In the real-world car rental system, the search abilities can meet various conditions, including searching by price, brand, and rating. Moreover, alphabetic and price sorting are applicable in the search feature.
 
 Second, users must capitalize the first letters of the inputs and not add extra spaces when using the feature to search for vehicle models (Example: Pickup for pick-up vehicles). Otherwise, users must retype again, even if the inputs nearly match the model. Inputs below for finding pickup vehicles will be counted as failing to find models.
-
-...(Missing Table)
+| Input Types             | Examples |
+| ----------------------- | -------- |
+| Lowercase Only          | pickup   |
+| Uppercase Only          | PICKUP   |
+| Uppercase and Lowercase | PickUp   |
+| Extra Spaces            | Pick Up  |
+| Include Random Symbols  | Pick-up  |
 
 Third, our team only uses vehicle models to assign vehicle prices per day for each vehicle. In a real-world car rental system, it can be assigned based on many conditions. For instance, it depends on the distance to the pick-up or return location. Besides, adding this condition to this feature is impractical for our system. To minimize the difficulties of this system, our team has not added any additional offers for customers when booking vehicles. These decisions explain why this system only has 1 search method.
 
 Last, many real-life car rental systems require customers to open an account before using the reservation service. Therefore, our team should make some additional changes to the feature of asking customers for personal information.
 
 ### 4. Other Exceptions
+The first exception in our project is the issue of time latency during testing, as mentioned in the instruction details. In C++, programmers can extract the system time by using time(0) from the library <ctime> or <time.h>. Another way is to use chrono::system_clock::now() from the library <chrono>. By default, the value of system time equals the current time in your timezone. In our case, however, the timezone of the system time is UTC+0, compared to our current time in UTC+7. Our team has created sample code to illustrate the issue.
+```
+#include <time.h>
+#include <chrono>
+#include <iostream>
+using namespace std;
+
+int main() {
+  //Extract system time using time(0)
+  time_tnow_timeH = time(0);
+  
+  // Extract system time using chrono::system_clock::now()
+  autonow_chrono = chrono::system_clock::now();
+  time_t t_chrono = chrono::system_clock::to_time_t(now_chrono);
+  
+  // Print system time
+  cout << "Current time using time(0)-" << ctime(&now_timeH);
+  cout << "Current time using chrono::system_clock::now() - " << ctime(&t_chrono);
+}
+```
+| Console Output                                                                | Global Time Zone (Source: [nist.time.gov](https://nist.time.gov/)) |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Current time using time(0) - Tue Oct 3 <br> 09:13:41 2023                     | UTC+0 <br> 09:13:41 2023                                  |
+| Current time using chrono::system_clock::now() - Tue Oct 3 <br> 09:13:41 2023 | UTC+7 - Our Time Zone <br> 16:13:412023                   |
+
+The second exception of our project is the lack of agreement in system definition between members during the program drafting process. Since our team had a shorter time to complete a large-scale system with high requirements, such as a car rental system, our team began online meetings to shorten the testing process and report writing. Therefore, conflicts between each other will be unavoidable. This problem results from the communication barrier between our members due to the poor internet connection and, second, our different logical views about the functionality of the car rental system.
+
+The last exception in our project is the misplacement of comments for functions in our program. When testers hover over a function to view its explanations in the main.cpp, it displays inaccurate comments. Here is an example to explain our issue: our team comments on add_CustomerINFO() in Customer.h, whereas these comments are incorrect in main.cpp.
+| Pop-up Comment about add_CustomerINFO()                                                                                            | Content of add_CustomerINFO() |
+| ---------------------------------------------------------------------------------------------------------------------------------- | --- | 
+| <img width="363" height="356" alt="image" src="https://github.com/user-attachments/assets/5412b499-6a32-4a85-9a46-435b6e5a5c79" /> | <img width="365" height="357" alt="image" src="https://github.com/user-attachments/assets/ac1b7d22-c4e8-464e-b37d-80b408976321" /> |
+
+
+
 ...(Not Finish)
